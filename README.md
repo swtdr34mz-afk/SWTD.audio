@@ -2,7 +2,7 @@
 
 Homepage for the SWTD AUDIO tools — small, focused tools for music makers.
 
-Live: https://swtdr34mz-afk.github.io/swtd.audio/
+Live: https://swtdr34mz-afk.github.io/SWTD.audio/
 
 ## Tools
 - **W1R3D** — DAWless Setup Planner · https://swtdr34mz-afk.github.io/W1R3D/
