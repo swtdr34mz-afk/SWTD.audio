@@ -157,6 +157,9 @@
     margin-top: 120px; padding-top: 40px; border-top: 1px solid var(--line);
     display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 14px; letter-spacing: .04em;
   }
+  .hubline { margin-top: 18px; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+  .hubline a { color: var(--text); border-bottom: 1px solid rgba(63,214,238,.4); transition: border-color .3s, color .3s; }
+  .hubline a:hover { color: var(--cyan); border-color: var(--cyan); }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: breathe 3.6s ease-in-out infinite; }
 
   /* ---------- About ---------- */
@@ -233,7 +236,7 @@
       <div class="head reveal"><span class="label">Tools</span></div>
 
       <!-- ===== Tool 01 · W1R3D ===== -->
-      <article class="tool">
+      <article class="tool" data-web="https://swtdr34mz-afk.github.io/W1R3D/">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">01</div>
@@ -431,9 +434,91 @@
           </div>
         </div>
       </article>
+      <!-- ===== Tool 06 · R3W1ND ===== -->
+      <article class="tool" data-repo="R3W1ND">
+        <div class="tool-top">
+          <div class="reveal">
+            <div class="num">06</div>
+            <h2>R3W1ND</h2>
+            <h3>The recorder that never misses the best jam</h3>
+          </div>
+          <div class="reveal">
+            <p class="desc">R3W1ND records every input of your audio interface all the time, in the background, and keeps only the last 10 to 60 minutes. Then it happens: the best jam of the night, and nobody pressed record.</p>
+            <p class="desc">One press on SAVE keeps the last minutes as separate WAV files, one per instrument, properly named and lined up for your DAW. Silent inputs are left out, and BR41NROD's MIDI can come along.</p>
+          </div>
+        </div>
+
+        <figure class="media reveal" data-film>
+          <div class="shot" style="aspect-ratio: 1280 / 854">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/shots/r3w1nd-poster.webp" aria-label="R3W1ND in use: eight inputs always recording, a stretch dragged and saved as a take, then zoomed in">
+              <source src="assets/r3w1nd.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="steps">
+            <button type="button" data-t="0.0" class="on"><span>Always recording</span><i></i></button>
+            <button type="button" data-t="4.8"><span>Drag &amp; save</span><i></i></button>
+            <button type="button" data-t="9.9"><span>Zoom in</span><i></i></button>
+          </figcaption>
+        </figure>
+
+        <div class="tool-bottom reveal">
+          <ul class="facts">
+            <li>Windows · Mac · Linux</li>
+            <li>One WAV per input</li>
+            <li>Offline, no account</li>
+            <li>Free</li>
+            <li class="dl" hidden></li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/swtdr34mz-afk/R3W1ND/releases/latest" target="_blank" rel="noopener">Download R3W1ND <span class="arr">→</span></a>
+          </div>
+        </div>
+      </article>
+      <!-- ===== Tool 07 · T0X1C ===== -->
+      <article class="tool" data-repo="T0X1C">
+        <div class="tool-top">
+          <div class="reveal">
+            <div class="num">07</div>
+            <h2>T0X1C</h2>
+            <h3>Performance step sequencer</h3>
+          </div>
+          <div class="reveal">
+            <p class="desc">The workflow people love the OXI One MKII for, rebuilt for your DAW: chords that every other track follows, accumulators, ratchets, FLOW and generative modes, eight tracks with scenes and patterns.</p>
+            <p class="desc">Drag patterns straight into your DAW as MIDI clips, capture what you just played, switch scenes from automation, and get the same "random" on every bounce.</p>
+          </div>
+        </div>
+
+        <figure class="media reveal" data-film>
+          <div class="shot" style="aspect-ratio: 1280 / 792">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/shots/t0x1c-poster.webp" aria-label="T0X1C playing: the drum steps, the chord track, the perform view and the modulation lanes">
+              <source src="assets/t0x1c.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="steps">
+            <button type="button" data-t="0.0" class="on"><span>Drums</span><i></i></button>
+            <button type="button" data-t="4.0"><span>Chords</span><i></i></button>
+            <button type="button" data-t="8.0"><span>Perform</span><i></i></button>
+            <button type="button" data-t="12.0"><span>Modulation</span><i></i></button>
+          </figcaption>
+        </figure>
+
+        <div class="tool-bottom reveal">
+          <ul class="facts">
+            <li>VST3 · AU · LV2</li>
+            <li>Windows · Mac · Linux</li>
+            <li>Drag MIDI into your DAW</li>
+            <li>Free</li>
+            <li class="dl" hidden></li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/swtdr34mz-afk/T0X1C/releases/latest" target="_blank" rel="noopener">Download T0X1C <span class="arr">→</span></a>
+          </div>
+        </div>
+      </article>
       <!-- To add a tool: copy one <article class="tool"> block, bump the number. -->
 
       <div class="next reveal"><span class="pulse"></span>More tools in development.</div>
+      <div class="hubline reveal">Install and update every tool with one click in <a href="https://swtdr34mz-afk.github.io/#p0rt4l" target="_blank" rel="noopener">P0RT4L <span class="arr">→</span></a></div>
     </div>
   </section>
 
