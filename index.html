@@ -136,6 +136,8 @@
 
   .tool-bottom { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
   .facts { display: flex; flex-wrap: wrap; gap: 10px 34px; list-style: none; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
+  .facts li.dl { color: #566369; font-variant-numeric: tabular-nums; }
+  .facts li.dl::before { background: #566369; }
   .facts li::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); margin: 0 12px 2px 0; opacity: .8; }
   .actions { display: flex; gap: 14px; }
   .btn {
@@ -273,7 +275,7 @@
         </div>
       </article>
       <!-- ===== Tool 02 · BR41NROD ===== -->
-      <article class="tool">
+      <article class="tool" data-repo="BR41NROD">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">02</div>
@@ -307,6 +309,7 @@
             <li>Offline, no account</li>
             <li>English · Русский</li>
             <li>Free</li>
+            <li class="dl" hidden></li>
           </ul>
           <div class="actions">
             <a class="btn primary" href="https://github.com/swtdr34mz-afk/BR41NROD/releases/latest" target="_blank" rel="noopener">Download BR41NROD <span class="arr">→</span></a>
@@ -315,7 +318,7 @@
         </div>
       </article>
       <!-- ===== Tool 03 · V0LN4 ===== -->
-      <article class="tool">
+      <article class="tool" data-repo="V0LN4">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">03</div>
@@ -343,6 +346,7 @@
             <li>Windows · Mac · Linux</li>
             <li>MIDI learn</li>
             <li>Free</li>
+            <li class="dl" hidden></li>
           </ul>
           <div class="actions">
             <a class="btn primary" href="https://github.com/swtdr34mz-afk/V0LN4/releases/latest" target="_blank" rel="noopener">Download V0LN4 <span class="arr">→</span></a>
@@ -351,7 +355,7 @@
         </div>
       </article>
       <!-- ===== Tool 04 · SL1D3 ===== -->
-      <article class="tool">
+      <article class="tool" data-repo="SL1D3">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">04</div>
@@ -383,6 +387,7 @@
             <li>CC · 14-bit · NRPN</li>
             <li>Offline, no account</li>
             <li>Free</li>
+            <li class="dl" hidden></li>
           </ul>
           <div class="actions">
             <a class="btn primary" href="https://github.com/swtdr34mz-afk/SL1D3/releases/latest" target="_blank" rel="noopener">Download SL1D3 <span class="arr">→</span></a>
@@ -391,7 +396,7 @@
         </div>
       </article>
       <!-- ===== Tool 05 · SYNC0P ===== -->
-      <article class="tool">
+      <article class="tool" data-repo="SYNC0P">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">05</div>
@@ -423,6 +428,7 @@
             <li>Works with BR41NROD</li>
             <li>Offline, no account</li>
             <li>Free</li>
+            <li class="dl" hidden></li>
           </ul>
           <div class="actions">
             <a class="btn primary" href="https://github.com/swtdr34mz-afk/SYNC0P/releases/latest" target="_blank" rel="noopener">Download SYNC0P <span class="arr">→</span></a>
@@ -500,6 +506,34 @@
     new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
     }), { threshold: .3 }).observe(v);
+  });
+  // Download counter: adds up the downloads of every release on GitHub.
+  // Asked at most once an hour per visitor; stays hidden if GitHub can't be reached.
+  document.querySelectorAll('[data-repo]').forEach(async art => {
+    const repo = art.dataset.repo, li = art.querySelector('.dl');
+    if (!li) return;
+    const key = 'swtd-dl-' + repo;
+    const show = n => {
+      if (!(n > 0)) return;
+      li.textContent = n.toLocaleString('en-US') + (n === 1 ? ' download' : ' downloads');
+      li.hidden = false;
+    };
+    try {
+      const c = JSON.parse(localStorage.getItem(key) || 'null');
+      if (c && Date.now() - c.t < 3600e3) return show(c.n);
+    } catch (e) {}
+    try {
+      let n = 0;
+      for (let page = 1; page <= 5; page++) {
+        const r = await fetch(`https://api.github.com/repos/swtdr34mz-afk/${repo}/releases?per_page=100&page=${page}`);
+        if (!r.ok) return;
+        const list = await r.json();
+        list.forEach(rel => (rel.assets || []).forEach(a => n += a.download_count || 0));
+        if (list.length < 100) break;
+      }
+      try { localStorage.setItem(key, JSON.stringify({ n, t: Date.now() })); } catch (e) {}
+      show(n);
+    } catch (e) {}
   });
 </script>
 </body>
