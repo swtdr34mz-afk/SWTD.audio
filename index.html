@@ -102,13 +102,31 @@
   .tool .desc { color: #b4c2c7; max-width: 46ch; }
   .tool .desc + .desc { margin-top: 14px; }
 
+  .media { margin: 0; }
   .shot {
-    position: relative; border-radius: 10px; overflow: hidden;
+    position: relative; border-radius: 10px; overflow: hidden; background: #050607;
     border: 1px solid var(--line);
     box-shadow: 0 40px 120px -40px var(--cyan-soft), 0 0 0 1px rgba(0,0,0,.6);
   }
-  .shot img { width: 100%; height: auto; transition: transform 1.6s cubic-bezier(.2,.7,.2,1); }
-  .shot:hover img { transform: scale(1.012); }
+  .shot img, .shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot .slide { opacity: 0; transition: opacity 1.3s ease; }
+  .shot .slide.on { opacity: 1; }
+
+  .steps { display: flex; flex-wrap: wrap; gap: 6px 34px; margin-top: 22px; }
+  .steps button {
+    position: relative; background: none; border: 0; padding: 6px 0 10px; cursor: pointer;
+    font: 400 11px/1 "Inter", system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--faint); transition: color .4s;
+  }
+  .steps button:hover { color: var(--muted); }
+  .steps button.on { color: var(--text); }
+  .steps i { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); overflow: hidden; }
+  .steps i::after { content: ""; position: absolute; inset: 0; background: var(--cyan); transform: scaleX(0); transform-origin: left; }
+  .steps button.on i::after { animation: fill 5.5s linear forwards; }
+  .steps.paused button.on i::after { animation-play-state: paused; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  .steps.live { align-items: center; gap: 12px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); padding: 6px 0 10px; }
+  .rec { width: 6px; height: 6px; border-radius: 50%; background: #ff5a4a; box-shadow: 0 0 10px #ff5a4a; animation: breathe 2.4s ease-in-out infinite; }
 
   .tool-bottom { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
   .facts { display: flex; flex-wrap: wrap; gap: 10px 34px; list-style: none; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
@@ -168,12 +186,15 @@
     .head { margin-bottom: 56px; }
     .tool-top, .tool-bottom { grid-template-columns: 1fr; gap: 28px; }
     .actions { flex-wrap: wrap; }
+    .steps { gap: 4px 22px; }
+    .steps button, .steps.live { letter-spacing: .18em; font-size: 10px; }
     footer ul { gap: 14px 22px; }
     .hero { min-height: 82svh; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .reveal { opacity: 1; transform: none; }
+    .steps button.on i::after { transform: scaleX(1); }
   }
 </style>
 </head>
@@ -218,9 +239,22 @@
           </div>
         </div>
 
-        <a class="shot reveal" href="https://swtdr34mz-afk.github.io/W1R3D/" target="_blank" rel="noopener" aria-label="Open W1R3D">
-          <img src="assets/w1r3d.webp" width="2000" height="1194" alt="W1R3D: a Digitakt setup on the planning table with MIDI and audio cables and the check panel" loading="lazy">
-        </a>
+        <figure class="media reveal" data-slides>
+          <div class="shot" style="aspect-ratio: 1600 / 956">
+            <img class="slide on" src="assets/shots/w1r3d-1.webp" width="1600" height="956" alt="W1R3D: a Digitakt setup on the true-to-scale table, with the check panel">
+            <img class="slide" src="assets/shots/w1r3d-2.webp" width="1600" height="956" alt="W1R3D: Start shows where clock and start/stop travel through the rig" loading="lazy">
+            <img class="slide" src="assets/shots/w1r3d-3.webp" width="1600" height="956" alt="W1R3D: cable shopping list with estimated lengths" loading="lazy">
+            <img class="slide" src="assets/shots/w1r3d-4.webp" width="1600" height="956" alt="W1R3D: what to set on every device, with the menu path" loading="lazy">
+            <img class="slide" src="assets/shots/w1r3d-5.webp" width="1600" height="956" alt="W1R3D: the wizard asks which devices you have" loading="lazy">
+          </div>
+          <figcaption class="steps">
+            <button type="button" class="on"><span>Table</span><i></i></button>
+            <button type="button"><span>Signal flow</span><i></i></button>
+            <button type="button"><span>Cables</span><i></i></button>
+            <button type="button"><span>Settings sheet</span><i></i></button>
+            <button type="button"><span>Wizard</span><i></i></button>
+          </figcaption>
+        </figure>
 
         <div class="tool-bottom reveal">
           <ul class="facts">
@@ -249,9 +283,22 @@
           </div>
         </div>
 
-        <a class="shot reveal" href="https://github.com/swtdr34mz-afk/BR41NROD/releases/latest" target="_blank" rel="noopener" aria-label="Download BR41NROD">
-          <img src="assets/br41nrod.webp" width="1280" height="820" alt="BR41NROD stage mode: song name, tempo and beat in red on black" loading="lazy">
-        </a>
+        <figure class="media reveal" data-slides>
+          <div class="shot" style="aspect-ratio: 1280 / 820">
+            <img class="slide on" src="assets/shots/br41nrod-1.webp" width="1280" height="820" alt="BR41NROD: setlist, device tiles and the master clock">
+            <img class="slide" src="assets/shots/br41nrod-2.webp" width="1280" height="820" alt="BR41NROD: splits and layers on the keyboard, chord and arpeggiator per zone" loading="lazy">
+            <img class="slide" src="assets/shots/br41nrod-3.webp" width="1280" height="820" alt="BR41NROD: soundcheck of every device and the show checklist" loading="lazy">
+            <img class="slide" src="assets/shots/br41nrod-4.webp" width="1280" height="820" alt="BR41NROD: every MIDI message in plain language" loading="lazy">
+            <img class="slide" src="assets/shots/br41nrod-5.webp" width="1280" height="820" alt="BR41NROD stage mode: song, tempo and beat in red on black" loading="lazy">
+          </div>
+          <figcaption class="steps">
+            <button type="button" class="on"><span>Rig</span><i></i></button>
+            <button type="button"><span>Zones</span><i></i></button>
+            <button type="button"><span>Soundcheck</span><i></i></button>
+            <button type="button"><span>Monitor</span><i></i></button>
+            <button type="button"><span>Stage mode</span><i></i></button>
+          </figcaption>
+        </figure>
 
         <div class="tool-bottom reveal">
           <ul class="facts">
@@ -280,9 +327,14 @@
           </div>
         </div>
 
-        <a class="shot reveal" href="https://github.com/swtdr34mz-afk/V0LN4/releases/latest" target="_blank" rel="noopener" aria-label="Download V0LN4">
-          <img src="assets/v0ln4.webp" width="1280" height="720" alt="V0LN4: four constructions on a blueprint, moved by the music" loading="lazy">
-        </a>
+        <figure class="media reveal">
+          <div class="shot" style="aspect-ratio: 1280 / 720">
+            <video data-autoplay muted loop playsinline preload="none" poster="assets/shots/v0ln4-poster.webp" aria-label="V0LN4 running: four constructions, then one, moved by techno that turns into a soft pad">
+              <source src="assets/v0ln4.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="steps live"><span class="rec"></span>Drawn by V0LN4 · techno turning into a soft pad</figcaption>
+        </figure>
 
         <div class="tool-bottom reveal">
           <ul class="facts">
@@ -311,9 +363,18 @@
           </div>
         </div>
 
-        <a class="shot reveal" href="https://github.com/swtdr34mz-afk/SL1D3/releases/latest" target="_blank" rel="noopener" aria-label="Download SL1D3">
-          <img src="assets/sl1d3.webp" width="1320" height="840" alt="SL1D3 gliding from the scene BREAK to DROP across three devices" loading="lazy">
-        </a>
+        <figure class="media reveal" data-slides>
+          <div class="shot" style="aspect-ratio: 1320 / 840">
+            <img class="slide on" src="assets/shots/sl1d3-1.webp" width="1320" height="840" alt="SL1D3: transitions and the parameters of every device">
+            <img class="slide" src="assets/shots/sl1d3-2.webp" width="1320" height="840" alt="SL1D3 gliding from BREAK to DROP over four bars" loading="lazy">
+            <img class="slide" src="assets/shots/sl1d3-3.webp" width="1320" height="840" alt="SL1D3 capturing the knobs you turn for scene DROP" loading="lazy">
+          </div>
+          <figcaption class="steps">
+            <button type="button" class="on"><span>Scenes</span><i></i></button>
+            <button type="button"><span>Glide</span><i></i></button>
+            <button type="button"><span>Capture</span><i></i></button>
+          </figcaption>
+        </figure>
 
         <div class="tool-bottom reveal">
           <ul class="facts">
@@ -342,9 +403,18 @@
           </div>
         </div>
 
-        <a class="shot reveal" href="https://github.com/swtdr34mz-afk/SYNC0P/releases/latest" target="_blank" rel="noopener" aria-label="Download SYNC0P">
-          <img src="assets/sync0p.webp" width="1280" height="820" alt="SYNC0P timing map: five devices measured, with delay and wobble per device" loading="lazy">
-        </a>
+        <figure class="media reveal" data-slides>
+          <div class="shot" style="aspect-ratio: 1280 / 820">
+            <img class="slide on" src="assets/shots/sync0p-1.webp" width="1280" height="820" alt="SYNC0P asks you to plug in the next device">
+            <img class="slide" src="assets/shots/sync0p-2.webp" width="1280" height="820" alt="SYNC0P measuring a device against its clock" loading="lazy">
+            <img class="slide" src="assets/shots/sync0p-3.webp" width="1280" height="820" alt="SYNC0P timing map: five devices lined up by delay and wobble" loading="lazy">
+          </div>
+          <figcaption class="steps">
+            <button type="button" class="on"><span>Plug in</span><i></i></button>
+            <button type="button"><span>Measure</span><i></i></button>
+            <button type="button"><span>Timing map</span><i></i></button>
+          </figcaption>
+        </figure>
 
         <div class="tool-bottom reveal">
           <ul class="facts">
@@ -398,6 +468,39 @@
   document.querySelectorAll('.reveal').forEach((el, i) => {
     if (io) { if (el.closest('.hero')) el.style.transitionDelay = (i * .35) + 's'; io.observe(el); }
     else el.classList.add('in');
+  });
+  // Slideshows: one view after another; click a label to jump, hover to pause.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-slides]').forEach(fig => {
+    const imgs = [...fig.querySelectorAll('.slide')];
+    const steps = fig.querySelector('.steps');
+    const btns = [...steps.querySelectorAll('button')];
+    let idx = 0;
+    const show = (n) => {
+      idx = (n + imgs.length) % imgs.length;
+      imgs.forEach((im, k) => im.classList.toggle('on', k === idx));
+      btns.forEach((b, k) => b.classList.remove('on'));
+      void steps.offsetWidth;                       // restart the progress line
+      btns[idx].classList.add('on');
+      const next = imgs[(idx + 1) % imgs.length];   // fetch the next view early
+      if (next.loading === 'lazy') next.loading = 'eager';
+    };
+    btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+    btns.forEach(b => b.querySelector('i').addEventListener('animationend', () => { if (!calm) show(idx + 1); }));
+    const pause = (on) => steps.classList.toggle('paused', on);
+    fig.addEventListener('mouseenter', () => pause(true));
+    fig.addEventListener('mouseleave', () => pause(!fig.inView));
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(es => es.forEach(e => { fig.inView = e.isIntersecting; pause(!e.isIntersecting); }), { threshold: .35 }).observe(fig);
+    pause(true);
+  });
+
+  // V0LN4 film: plays only while you can see it.
+  document.querySelectorAll('video[data-autoplay]').forEach(v => {
+    if (calm || !('IntersectionObserver' in window)) { v.controls = true; return; }
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
+    }), { threshold: .3 }).observe(v);
   });
 </script>
 </body>
