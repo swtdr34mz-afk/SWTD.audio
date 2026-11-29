@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SWTD AUDIO — Tools for music makers</title>
-<meta name="description" content="SWTD AUDIO makes small, focused tools for music makers. W1R3D, the DAWless setup planner, and V0LN4, the live visual plugin.">
+<meta name="description" content="SWTD AUDIO makes small, focused tools for music makers: W1R3D, the DAWless setup planner, BR41NROD, the brain of your DAWless rig, and V0LN4, the live visual plugin.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:title" content="SWTD AUDIO">
-<meta property="og:description" content="Small, focused tools for music makers. W1R3D, the DAWless setup planner, and V0LN4, the live visual plugin.">
+<meta property="og:description" content="Small, focused tools for music makers: W1R3D, BR41NROD and V0LN4.">
 <meta property="og:image" content="assets/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -91,6 +91,8 @@
   .head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
   .tool { display: grid; gap: 56px; }
+  .tool + .tool { margin-top: 180px; padding-top: 120px; border-top: 1px solid var(--line); }
+  @media (max-width: 820px) { .tool + .tool { margin-top: 100px; padding-top: 80px; } }
   .tool-top { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; }
   .num { font-size: 12px; letter-spacing: .3em; color: var(--faint); margin-bottom: 18px; }
   .tool h2 {
@@ -233,11 +235,42 @@
           </div>
         </div>
       </article>
-      <!-- ===== Tool 02 · V0LN4 ===== -->
+      <!-- ===== Tool 02 · BR41NROD ===== -->
       <article class="tool">
         <div class="tool-top">
           <div class="reveal">
             <div class="num">02</div>
+            <h2>BR41NROD</h2>
+            <h3>The brain of your DAWless rig</h3>
+          </div>
+          <div class="reveal">
+            <p class="desc">Your laptop becomes the MIDI hub of your live setup. Setlist with program changes and tempo per song, one master clock for everything, keyboard splits and layers, chords and an arpeggiator per zone.</p>
+            <p class="desc">On stage: a red-on-black stage mode you can read in the dark, your phone as a remote, a soundcheck that tests every device before the show, and a recorder that keeps everything you play as MIDI.</p>
+          </div>
+        </div>
+
+        <a class="shot reveal" href="https://github.com/swtdr34mz-afk/BR41NROD/releases/latest" target="_blank" rel="noopener" aria-label="Download BR41NROD">
+          <img src="assets/br41nrod.webp" width="1280" height="820" alt="BR41NROD stage mode: song name, tempo and beat in red on black" loading="lazy">
+        </a>
+
+        <div class="tool-bottom reveal">
+          <ul class="facts">
+            <li>Windows · Mac · Linux</li>
+            <li>Offline, no account</li>
+            <li>English · Русский</li>
+            <li>Free</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/swtdr34mz-afk/BR41NROD/releases/latest" target="_blank" rel="noopener">Download BR41NROD <span class="arr">→</span></a>
+            <a class="btn" href="https://github.com/swtdr34mz-afk/BR41NROD" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+      <!-- ===== Tool 03 · V0LN4 ===== -->
+      <article class="tool">
+        <div class="tool-top">
+          <div class="reveal">
+            <div class="num">03</div>
             <h2>V0LN4</h2>
             <h3>Live Visual Plugin</h3>
           </div>
@@ -264,7 +297,7 @@
           </div>
         </div>
       </article>
-      <!-- To add a tool: copy the <article> above, bump the number. -->
+      <!-- To add a tool: copy one <article class="tool"> block, bump the number. -->
 
       <div class="next reveal"><span class="pulse"></span>More tools in development.</div>
     </div>
