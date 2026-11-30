@@ -14,6 +14,7 @@ Live: https://swtdr34mz-afk.github.io/SWTD.audio/
 - **T0X1C** — Performance step sequencer · https://github.com/swtdr34mz-afk/T0X1C
 - **M1CR0** — Microtuning for every synth · https://github.com/swtdr34mz-afk/M1CR0
 - **0MN1** — One interface, every synth (editor & librarian in the browser) · https://swtdr34mz-afk.github.io/0MN1/
+- **V0LT** — The Eurorack bridge: MIDI to calibrated CV, gates and clock · https://github.com/swtdr34mz-afk/V0LT
 
 The tools are also in **P0RT4L**, the hub that installs and updates them (https://github.com/swtdr34mz-afk/P0RT4L):
 it reads every `<article class="tool">` with `data-repo="REPO"` (a download from that repo's newest release) or
