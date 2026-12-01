@@ -1012,9 +1012,18 @@
 
     const li = document.querySelector('li.menu'), btn = document.getElementById('menuBtn');
     const set = open => { li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-    const hover = matchMedia('(hover: hover)').matches;
-    if (hover) { li.addEventListener('mouseenter', () => set(true)); li.addEventListener('mouseleave', () => set(false)); }
-    btn.addEventListener('click', e => { if (!hover || !li.classList.contains('open')) { e.preventDefault(); set(!li.classList.contains('open')); } });
+    // Mouse: opens on hover, a click goes to the tools. Finger or pen: every tap opens or closes.
+    // Decided per pointer, because some phones (e.g. Pixel) also report hover and fake mouse events on a tap.
+    let lastPointer = 'mouse';
+    li.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; }, true);
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+    li.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+    btn.addEventListener('click', e => {
+      const open = li.classList.contains('open');
+      if (lastPointer !== 'mouse' || !open) { e.preventDefault(); set(!open); }
+      else set(false);
+      lastPointer = 'mouse';
+    });
     document.querySelectorAll('#menuPanel a').forEach(a => a.addEventListener('click', () => set(false)));
     document.addEventListener('click', e => { if (!li.contains(e.target)) set(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
